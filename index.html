@@ -1,40 +1,45 @@
 <!doctype html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D'Rias website concept</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Konsep susunan baru untuk website D'Rias. Demo sahaja, tiada pesanan sebenar.">
+<meta name="description" content="Concept for a refreshed D'Rias online store. Demo only, no real orders.">
+<meta property="og:title" content="D'Rias website concept">
+<meta property="og:image" content="https://heyyzad.github.io/drias-concept/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=12">
 </head>
 <body>
-<p class="bar">Koleksi Raya 2027 dah ada di website dan studio</p>
+<p class="bar">Raya 2027 is here. Worldwide shipping.</p>
 <header>
-  <a class="logo" href="#/"><img src="img/logo.png" alt="D'Rias"></a>
-  <nav id="nav" aria-label="Kategori"></nav>
+  <a class="logo" href="#/"><img src="img/logo.png" alt="D'Rias" width="118"></a>
+  <nav id="nav" aria-label="Categories"></nav>
   <div class="tools">
-    <button id="find" type="button">Cari</button>
-    <button id="bag" type="button">Bag (<span id="count">0</span>)</button>
+    <button id="find" type="button" aria-label="Search" data-i="search"></button>
+    <a href="#studio" id="pin" aria-label="Our studio" data-i="pin"></a>
+    <button id="bag" type="button" aria-label="Bag" data-i="bag"><span id="count" hidden>0</span></button>
   </div>
-  <form id="search" hidden><label for="q">Cari produk</label><input id="q" type="search" placeholder="Contoh: kebaya, jeans, tote" autocomplete="off"></form>
+  <form id="search" hidden><label for="q">Search products</label><input id="q" type="search" placeholder="Try kebaya, jeans or tote" autocomplete="off"></form>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer>
   <div class="cols">
-    <div><img class="flogo" src="img/logo-light.png" alt="D'Rias"><p>Quality materials, good designs, craftsmanship and sustainability.</p></div>
+    <div><img class="flogo" src="img/logo-light.png" alt="D'Rias"><p>Quality materials, good designs, craftsmanship and sustainability.</p>
+      <p class="soc"><a href="https://www.instagram.com/drias.official/" target="_blank" rel="noopener" aria-label="Instagram" data-i="ig"></a><a href="https://www.tiktok.com/@drias_769" target="_blank" rel="noopener" aria-label="TikTok" data-i="tt"></a><a href="https://wa.me/60186661970" target="_blank" rel="noopener" aria-label="WhatsApp" data-i="wa"></a></p></div>
     <div><h2>Shop</h2><ul id="fnav"></ul></div>
     <div><h2>Studio</h2><p>D-20-01 Jalan Atmosphere 6, Pusat Perniagaan The Atmosphere, Bandar Putra Permai, 43300 Seri Kembangan, Selangor</p><p>018-666 1970</p></div>
-    <div><h2>Follow</h2><ul><li><a href="https://instagram.com/drias_769" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://tiktok.com/drias_769" rel="noopener" target="_blank">TikTok</a></li></ul><h2>Bayaran</h2><p>Visa, Mastercard, Fiuu, Maybank QRPay</p></div>
+    <div><h2>We accept</h2><p>Visa, Mastercard, Fiuu, Maybank QRPay</p></div>
   </div>
-  <p class="note">Ini konsep susunan website untuk perbincangan. Gambar, nama, harga dan stok diambil dari drias.co pada 22 Disember 2026. Tiada pesanan sebenar dibuat di sini.</p>
+  <p class="note">Website concept for discussion. Photos, names, prices, stock and size charts come from drias.co and D'Rias's Instagram, 22 December 2026. No real orders are taken here.</p>
 </footer>
-<dialog id="pdp" aria-label="Produk"></dialog>
+<a class="wa" href="https://wa.me/60186661970" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i="wa"></a>
+<dialog id="pdp" aria-label="Product"></dialog>
 <dialog id="cart" aria-label="Bag"></dialog>
-<script src="js/data.js?v=2"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>
