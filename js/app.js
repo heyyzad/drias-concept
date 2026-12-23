@@ -146,3 +146,16 @@ $('#fnav').innerHTML=CATS.slice(1).map(([i,n])=>`<li><a href="#/${i}">${n}</a></
 addEventListener('hashchange',()=>{$('#search').hidden=true;$('#q').value='';route()});
 route();
 }
+
+// Design A/B switch: ?look=b opens B directly
+{
+  const root=document.documentElement,bs=[...document.querySelectorAll('.ab button')];
+  const paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===root.dataset.look));
+  bs.forEach(b=>b.onclick=()=>{
+    root.dataset.look=b.dataset.look;paint();
+    const u=new URL(location.href);
+    b.dataset.look==='b'?u.searchParams.set('look','b'):u.searchParams.delete('look');
+    history.replaceState(history.state,'',u);
+  });
+  paint();
+}

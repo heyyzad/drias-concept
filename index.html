@@ -11,12 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=13">
+<script>document.documentElement.dataset.look=new URLSearchParams(location.search).get("look")==="b"?"b":"a"</script>
+<link rel="stylesheet" href="css/site.css?v=14">
 </head>
 <body>
 <p class="bar">Raya 2027 is here. Worldwide shipping.</p>
 <header>
-  <a class="logo" href="#/"><img src="img/logo.png" alt="D'Rias" width="150"></a>
+  <a class="logo" href="#/"><img class="la" src="img/logo-a.png" alt="D'Rias" width="118"><img class="lb" src="img/logo-b.png" alt="D'Rias" width="118"></a>
   <nav id="nav" aria-label="Categories"></nav>
   <div class="tools">
     <button id="find" type="button" aria-label="Search" data-i="search"></button>
@@ -28,7 +29,7 @@
 <main id="main" tabindex="-1"></main>
 <footer>
   <div class="cols">
-    <div><img class="flogo" src="img/logo-light.png" alt="D'Rias"><p>Quality materials, good designs, craftsmanship and sustainability.</p>
+    <div><img class="flogo la" src="img/logo-a-light.png" alt="D'Rias"><img class="flogo lb" src="img/logo-b-light.png" alt="D'Rias"><p>Quality materials, good designs, craftsmanship and sustainability.</p>
       <p class="soc"><a href="https://www.instagram.com/drias.official/" target="_blank" rel="noopener" aria-label="Instagram" data-i="ig"></a><a href="https://www.tiktok.com/@drias_769" target="_blank" rel="noopener" aria-label="TikTok" data-i="tt"></a><a href="https://wa.me/60186661970" target="_blank" rel="noopener" aria-label="WhatsApp" data-i="wa"></a></p></div>
     <div><h2>Shop</h2><ul id="fnav"></ul></div>
     <div><h2>Studio</h2><p>D-20-01 Jalan Atmosphere 6, Pusat Perniagaan The Atmosphere, Bandar Putra Permai, 43300 Seri Kembangan, Selangor</p><p>018-666 1970</p></div>
@@ -39,7 +40,8 @@
 <a class="wa" href="https://wa.me/60186661970" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i="wa"></a>
 <dialog id="pdp" aria-label="Product"></dialog>
 <dialog id="cart" aria-label="Bag"></dialog>
-<script src="js/data.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
+<div class="ab" role="group" aria-label="Compare designs"><span>Design</span><button type="button" data-look="a" aria-label="Design A, current logo">A</button><button type="button" data-look="b" aria-label="Design B, new logo">B</button></div>
+<script src="js/data.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>
