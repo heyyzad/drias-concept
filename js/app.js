@@ -36,22 +36,38 @@ const grid=(l,c='')=>`<div class="grid ${c}">${l.map(card).join('')}</div>`;
 const arrows=t=>`<button type="button" data-${t}="-1" aria-label="Previous">${ic('prev')}</button><button type="button" data-${t}="1" aria-label="Next">${ic('next')}</button>`;
 
 const pic=(n,alt,p,pm)=>`<picture style="--p:${p};--pm:${pm}"><source media="(max-width:760px)" srcset="img/${n}-m.webp"><img src="img/${n}.webp" alt="${alt}"></picture>`;
-const SLIDES=[
+const SLIDES_A=[
  [pic('camp-miring','Kebaya Miring in yellow and dark floral, worn with baju Melayu','50% 27%','50% 30%'),'Warna Raya 2027','New kurung and kebaya, in sizes up to 5XL.','raya','Shop Raya 2027'],
  [pic('camp-cempaka','Kurung Cempaka Sari in pink and blue','50% 33%','50% 30%'),'Kurung Cempaka Sari','Worn with its own selendang. RM199.','p:warna0','View Cempaka Sari'],
  [`<div class="trio">${['koleksi5-4','koleksi5-5','koleksi5-1'].map(i=>`<img src="img/p/${i}.webp" alt="Kebaya Sri Tanjung">`).join('')}</div>`,'Lebaran 2026, last pieces','Kurung and kebaya sets at RM85.','sale','Shop the sale']];
+const SLIDES_B=[
+ [SLIDES_A[1][0],'Warna Raya 2027','Kurung and kebaya in soft florals, in sizes up to 5XL.','raya','Shop the collection'],
+ [SLIDES_A[0][0],'Kebaya Miring','Short and long cuts in nine colours, from RM179.','p:warna5','View Kebaya Miring'],
+ [SLIDES_A[2][0],'Lebaran 2026','The last kurung and kebaya sets, at RM85.','sale','Shop the last pieces']];
+const isB=()=>document.documentElement.dataset.look==='b';
+let SLIDES=SLIDES_A;
 const link=(to,t,c)=>to.startsWith('p:')?`<button type="button" class="btn ${c||''}" data-p="${to.slice(2)}">${t}</button>`:`<a class="btn ${c||''}" href="#/${to}">${t}</a>`;
 
-const home=()=>`
-<div class="hero" id="hero" aria-roledescription="carousel"><div class="track">${SLIDES.map((s,i)=>`<div class="slide"${i?' inert':''}>${s[0]}<div class="say"><h${i?2:1}>${s[1]}</h${i?2:1}><p>${s[2]}</p>${link(s[3],s[4])}</div></div>`).join('')}</div>
+const hero=()=>`<div class="hero" id="hero" aria-roledescription="carousel"><div class="track">${SLIDES.map((s,i)=>`<div class="slide"${i?' inert':''}>${s[0]}<div class="say"><h${i?2:1}>${s[1]}</h${i?2:1}><p>${s[2]}</p>${link(s[3],s[4])}</div></div>`).join('')}</div>
 <div class="ctl">${arrows('hero')}<button type="button" id="hold" aria-label="Pause slides">${ic('pause')}</button><span id="pos">1 / ${SLIDES.length}</span></div></div>
-<section><div class="head"><h2>New for Raya</h2><div class="arr"><a href="#/raya">View all</a>${arrows('row')}</div></div><div class="row" id="row">${pick('raya').map(card).join('')}</div></section>
+`;
+const homeA=()=>hero()+`<section><div class="head"><h2>New for Raya</h2><div class="arr"><a href="#/raya">View all</a>${arrows('row')}</div></div><div class="row" id="row">${pick('raya').map(card).join('')}</div></section>
 <section class="cats">${[['kurung','Kurung','p/warna1-1'],['kebaya','Kebaya','p/warna4-1'],['tops','Tops','p/casual4-1'],['bottoms','Bottoms','p/pants7-1'],['bags','Bags','p/handbags3-1']].map(([c,n,i])=>`<a href="#/${c}"><span class="pic"><img src="img/${i}.webp" alt="" loading="lazy"></span><b>${n}</b></a>`).join('')}</section>
 <section class="look"><div class="ph"><img src="img/camp-family.webp" alt="Family in the Warna Raya 2027 campaign" loading="lazy"><button type="button" class="dot" style="left:52%;top:54%" data-p="warna0" aria-label="View Kurung Cempaka Sari"></button></div><div class="side"><h2>Shop the look</h2><p>Soft blue and pink from the Raya 2027 campaign. Tap the dot on the photo to see the set.</p>${grid([by('warna0'),by('warna5')])}</div></section>
 <section><div class="head"><h2>Everyday wear</h2><div class="tabs">${[['tops','Tops'],['bottoms','Bottoms'],['bags','Bags']].map(([c,n],i)=>`<button type="button" data-tab="${c}" aria-pressed="${!i}">${n}</button>`).join('')}</div></div><div id="tab">${grid(pick('tops'))}</div></section>
 <section><div class="head"><h2>Lebaran 2026, last pieces at RM85</h2><a href="#/sale">View all</a></div>${grid(['koleksi6','koleksi4','koleksi9','koleksi11'].map(by),'sq')}</section>
 <section class="svc">${[['globe','Worldwide shipping','Order from wherever you are'],['lock','Secure payments','Card, Fiuu or Maybank QRPay'],['ruler','Size charts','On each clothing product'],['wa','Need help with sizing?','WhatsApp us at 018-666 1970']].map(([i,t,d])=>`<div>${ic(i)}<p><b>${t}</b><span>${d}</span></p></div>`).join('')}</section>
 <section class="studio" id="studio"><div class="txt"><h2>Visit the studio</h2><p>D-20-01 Jalan Atmosphere 6, Pusat Perniagaan The Atmosphere, Seri Kembangan, Selangor.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jalan+Atmosphere+6+Seri+Kembangan">Open map</a></div><span class="pic"><img src="img/p/pants2-1.webp" alt="Inside the D'Rias studio" loading="lazy"></span></section>`;
+
+// Design B uses only section types from EasyStore's theme guide, named in each comment
+const homeB=()=>hero()+/* Slider */`
+<section class="b-say"><p>Quality materials, good designs, craftsmanship and sustainability.</p></section>${/* Rich Text */''}
+<section class="b-col"><h2>New for Raya</h2>${grid(['warna1','warna2','warna5','warna3','warna4','warna6'].map(by),'g3')}<a class="more" href="#/raya">View all Raya 2027</a></section>${/* Featured Collection, 3 per row */''}
+<section class="b-duo">${[['kurung','Kurung','p/koleksi6-3'],['kebaya','Kebaya','p/koleksi5-1']].map(([c,n,i])=>`<a href="#/${c}"><span class="pic"><img src="img/${i}.webp" alt="" loading="lazy"></span><b>${n}</b><span class="more">Shop ${n.toLowerCase()}</span></a>`).join('')}</section>${/* Multicolumn */''}
+<section class="b-it"><div class="tx"><h2>Kurung Cempaka Sari</h2><p>Pink or blue, worn with its own selendang. RM199.</p>${link('p:warna0','View Cempaka Sari','dark')}</div><img src="img/camp-family.webp" alt="Family in the Warna Raya 2027 campaign" loading="lazy"></section>${/* Image with Text */''}
+<section class="b-col"><h2>Everyday wear</h2><p class="lnk"><a href="#/tops">Tops</a><a href="#/bottoms">Bottoms</a><a href="#/bags">Bags</a></p>${grid(['casual4','pants7','handbags3','casual5'].map(by))}</section>${/* Featured Collection, 4 per row */''}
+<section class="b-pro"><h2>Lebaran 2026, last pieces</h2><p>Kurung and kebaya sets at RM85, while sizes last.</p><a class="btn" href="#/sale">Shop the sale</a></section>${/* Promotion */''}
+<section class="b-tri" id="studio">${[['Visit the studio','D-20-01 Jalan Atmosphere 6, Pusat Perniagaan The Atmosphere, Seri Kembangan.','https://www.google.com/maps/search/?api=1&query=Jalan+Atmosphere+6+Seri+Kembangan','Open map'],['Help with sizing','Every clothing product has a size chart. Not sure? Send us your measurements.','https://wa.me/60186661970','WhatsApp us'],['See more on Instagram','New colours and the full Raya 2027 campaign.','https://www.instagram.com/drias.official/','@drias.official']].map(([t,d,u,l])=>`<div><h3>${t}</h3><p>${d}</p><a class="more" target="_blank" rel="noopener" href="${u}">${l}</a></div>`).join('')}</section>`;/* Multicolumn */
 
 const list=(title,l,sub)=>`<section class="list"><div class="head"><h1>${title}</h1><p class="sub">${sub}</p></div>${l.length?grid(l):'<p class="empty">No products found. Try another word, such as kurung or jeans.</p>'}</section>`;
 
@@ -67,7 +83,7 @@ function go(n){
   $('#pos').textContent=`${at+1} / ${SLIDES.length}`;
 }
 function slideRow(d){
-  const r=$('#row'),w=r.firstElementChild.getBoundingClientRect().width+14,end=r.scrollWidth-r.clientWidth-8;
+  const r=$('#row');if(!r)return;const w=r.firstElementChild.getBoundingClientRect().width+14,end=r.scrollWidth-r.clientWidth-8;
   r.scrollTo({left:d>0&&r.scrollLeft>=end?0:d<0&&r.scrollLeft<8?end+8:r.scrollLeft+d*w,behavior:'smooth'});
 }
 function start(){
@@ -84,8 +100,8 @@ function route(){
   $('#nav').innerHTML=CATS.map(([i,n])=>`<a href="#/${i}" class="${i}"${i===c?' aria-current="page"':''}>${n}</a>`).join('');
   if(k){const l=pick(c);$('#main').innerHTML=list(k[1],l,`${l.filter(live).length} products in stock`)}
   else{
-    $('#main').innerHTML=home();const c1=$('.slide').cloneNode(true);c1.setAttribute('aria-hidden','true');c1.querySelector('h1').outerHTML='<h2>'+SLIDES[0][1]+'</h2>';$('.track').append(c1);at=0;held=rowHeld=false;start();
-    $('#row').addEventListener('pointerdown',()=>rowHeld=true);
+    SLIDES=isB()?SLIDES_B:SLIDES_A;$('#main').innerHTML=isB()?homeB():homeA();const c1=$('.slide').cloneNode(true);c1.setAttribute('aria-hidden','true');c1.querySelector('h1').outerHTML='<h2>'+SLIDES[0][1]+'</h2>';$('.track').append(c1);at=0;held=rowHeld=false;start();
+    $('#row')?.addEventListener('pointerdown',()=>rowHeld=true);
     let x0;const h=$('#hero');
     h.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
     h.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){go(at-Math.sign(d));start()}});
@@ -145,17 +161,17 @@ $('#q').addEventListener('input',e=>{
 $('#fnav').innerHTML=CATS.slice(1).map(([i,n])=>`<li><a href="#/${i}">${n}</a></li>`).join('');
 addEventListener('hashchange',()=>{$('#search').hidden=true;$('#q').value='';route()});
 route();
-}
 
 // Design A/B switch: ?look=b opens B directly
-{
-  const root=document.documentElement,bs=[...document.querySelectorAll('.ab button')];
-  const paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===root.dataset.look));
-  bs.forEach(b=>b.onclick=()=>{
-    root.dataset.look=b.dataset.look;paint();
-    const u=new URL(location.href);
-    b.dataset.look==='b'?u.searchParams.set('look','b'):u.searchParams.delete('look');
-    history.replaceState(history.state,'',u);
-  });
-  paint();
+const root=document.documentElement,bs=$$('.ab button');
+const paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===root.dataset.look));
+bs.forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.look===root.dataset.look)return;
+  root.dataset.look=b.dataset.look;paint();
+  const u=new URL(location.href);
+  isB()?u.searchParams.set('look','b'):u.searchParams.delete('look');
+  history.replaceState(history.state,'',u);
+  const q=$('#q');q.value.trim()?q.dispatchEvent(new Event('input')):route();
+}));
+paint();
 }
